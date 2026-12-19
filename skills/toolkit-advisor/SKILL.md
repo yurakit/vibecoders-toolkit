@@ -42,49 +42,53 @@ Then tell them what you found in 4 to 6 casual bullets. For example:
 > • No tests
 > • Your CLAUDE.md is 400 lines. That's a lot for Claude to read every single message
 
-## Step 2: four quick questions (tailored to what you found)
+## Step 2: quick clickable questions (tailored to what you found)
 
-Ask all four in **one message**, numbered, so they can reply with something like "1b 2a 3 b,d,c* 4b" in ten seconds. Every question ends with "…or just tell me in your own words".
+**Use the `AskUserQuestion` tool for these, so they can just click.** Don't type the questions out as text. Every question automatically gets an "Other" box where they can type their own answer, so that's their "something else" option; don't add your own "Other". (Only if `AskUserQuestion` genuinely isn't available, for example you're running as a subagent, ask the same questions in one short numbered message instead.)
 
 **Tailor them, don't read them out like a form:**
-- If step 1 already answers something, turn the question into a quick check ("Looks like a Next.js app with Supabase, right?") instead of asking from scratch.
-- In question 3, put the pains you've spotted evidence for **first**, with a short note of what you saw, e.g. "(you've got a database and no safety hooks)". Keep the rest in the usual order.
-- Never leave out the "something else" option.
+- Put what you saw in step 1 into the question text, e.g. "Looks like a Next.js app with Supabase, right?".
+- Within each pain question, put options you've spotted evidence for **first**, and add a short note in their description of what you saw, e.g. "you've got a database and no safety hooks".
+- Keep each `header` to 12 characters or fewer and every option needs a short label plus a one-line description (the ones below already fit). 2 to 4 options per question, up to 4 questions per call.
 
-**1. What are you building, and who's it for?**
-Start with your guess from step 1 ("Looks like you're building a booking app in Next.js."), then:
-(a) just for fun or to learn · (b) a side project I want to launch · (c) something real people already use or pay for
+### Call 1: what's bugging you (3 questions, all `multiSelect: true`)
 
-**2. How hands-on are you with the code?**
-(a) I don't read it, I just describe what I want · (b) I can roughly follow it · (c) I write code myself
+Question text for the first one: "What's been bugging you? Tick anything that fits (you can tick across all three)."
 
-**3. What's been bugging you? Pick up to 3, and put a ⭐ on the worst one.**
-Each option maps to one section of `catalogue.md`:
+| header | options (label · description) | catalogue section |
+|---|---|---|
+| **Daily pains** | "Says done, isn't" · it says "done ✅" and it's broken | 😤 "Claude says 'Done! ✅'..." |
+| | "Hits limit fast" · I run out of usage way too quickly | 🪫 "I hit my limit by lunchtime" |
+| | "Forgets everything" · I keep re-explaining my project every chat | 🐠 "every new chat, Claude's got amnesia" |
+| | "Scared of damage" · it might delete something or leak my keys | 😱 "what if Claude deletes something..." |
+| **Build pains** | "Looks AI-made" · my app looks generic, like every AI app | 🟣 "my app looks like every other AI app" |
+| | "Ignores my way" · it doesn't do things how I asked | 🙃 "Claude just does it its own way" |
+| | "Big builds = mess" · small stuff's fine, big features turn to spaghetti | 🍝 "fine for small stuff, then..." |
+| | "Too many windows" · I've got loads of Claude sessions going | 🪟 "I've got 4 Claude windows open..." |
+| **Goals** | "Use my other apps" · connect it to GitHub, n8n, Notion and so on | 🔌 "I want Claude to use my other apps" |
+| | "Learn it properly" · honestly, I don't really get how Claude Code works | 🤔 "I don't really get how Claude Code works" |
+| | "Make content" · videos, posts, that kind of thing | 🎬 "I want to make videos and content..." |
 
-| Option (say it like this) | Catalogue section |
-|---|---|
-| it says "done" and it really isn't | 😤 "Claude says 'Done! ✅'..." |
-| I hit my limit way too fast | 🪫 "I hit my limit by lunchtime" |
-| it forgets everything, so I keep re-explaining my project | 🐠 "every new chat, Claude's got amnesia" |
-| I'm scared it'll delete something or leak my keys | 😱 "what if Claude deletes something..." |
-| my app looks generic or AI-made | 🟣 "my app looks like every other AI app" |
-| it ignores how I want things done | 🙃 "Claude just does it its own way" |
-| big builds turn into spaghetti | 🍝 "fine for small stuff, then..." |
-| I've got too many Claude windows to keep track of | 🪟 "I've got 4 Claude windows open..." |
-| I want it to work with my other apps (GitHub, n8n…) | 🔌 "I want Claude to use my other apps" |
-| honestly, I don't really know how to use Claude Code properly | 🤔 "I don't really get how Claude Code works" |
-| I want to make videos or content with it | 🎬 "I want to make videos and content..." |
-| something else (tell me) | ask one follow-up, then match it to the closest section, or say nothing on the list fits |
+Anything typed into "Other": match it to the closest section, or say plainly that nothing on the list fits.
 
-**4. What plan are you on, and how often do you hit the limit?**
-Plan: (a) Pro · (b) Max · (c) paying per token through the API · (d) not sure
-Limits: (a) never · (b) sometimes · (c) all the time, it's painful
+### Call 2: about you (4 questions, single-select)
+
+| header | question | options (label · description) |
+|---|---|---|
+| **Project** | Start with your guess: "Looks like you're building a booking app in Next.js. Who's it for?" | "Just for fun" · learning or messing about · "Side project" · I want to launch it · "Real users" · people already use it or pay for it |
+| **Code** | "How hands-on are you with the code?" | "Don't read it" · I just describe what I want · "Roughly follow" · I can mostly tell what it's doing · "Write code" · I code myself too |
+| **Plan** | "Which Claude plan are you on?" | "Pro" · the cheaper monthly plan · "Max" · the bigger monthly plan · "API" · paying per token · "Not sure" · no idea, that's fine |
+| **Limits** | "How often do you hit your usage limit?" | "Never" · not a problem · "Sometimes" · now and then · "All the time" · it's painful |
+
+### Call 3 (only if they ticked 2 or more pains): the worst one
+
+One single-select question, header **"Worst one"**: "Which of those annoys you most?" Options are the pains they ticked (up to 4; if they ticked more, use the 4 that best match what you saw). If they ticked just one, skip this, that's their worst.
 
 **After the answers:**
-- Ask at most **one** follow-up, and only if something is genuinely unclear, like a vague "something else" or a pain that contradicts what you saw.
-- If they're paying per token (4c), treat token cost as money and weigh it more heavily in scoring.
-- If they're building for real users (1c), always check the safety section, even if they didn't tick it.
-- If they say "just tell me", go with what you saw in step 1 and say what you assumed.
+- Ask at most **one** follow-up, and only if something is genuinely unclear, like a vague "Other" or a pain that contradicts what you saw. Use `AskUserQuestion` for it too if there are clear options.
+- If they're on the API, treat token cost as money and weigh it more heavily in scoring.
+- If they're building for real users, always check the safety section, even if they didn't tick it.
+- If they skip the questions or say "just tell me", go with what you saw in step 1 and say what you assumed.
 
 ## Step 3: check what Claude Code already does
 
@@ -92,7 +96,7 @@ Before recommending any add-on, check the "Already built into Claude Code" secti
 
 ## Step 4: shortlist and score
 
-From `catalogue.md`, only look at the sections that match their answers and what you saw. Start with the ⭐ worst pain. Always look at the 😱 safety section if they have no safety hooks and the project has secrets, a database or real users.
+From `catalogue.md`, only look at the sections that match their answers and what you saw. Start with their worst pain. Always look at the 😱 safety section if they have no safety hooks and the project has secrets, a database or real users.
 
 In each section, **start from the "👉 our pick"** and each section's "step zero" (the built-in fix). Only move to the "also good" options when our pick clearly doesn't fit them (wrong size of project, overlaps with what they have, too heavy for their plan), and say why.
 

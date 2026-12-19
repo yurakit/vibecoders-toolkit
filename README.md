@@ -12,7 +12,7 @@ We went through **300+** Claude Code repos so you don't have to. About **60** su
 
 Three rules before you dive in:
 
-1. **Run the advisor first** (it's just below). It looks at your setup, asks 4 quick questions and tells you the 2 or 3 things worth adding. Plus what to skip, and what to bin.
+1. **Run the advisor first** (it's just below). It looks at your setup, asks a few quick click-to-answer questions and tells you the 2 or 3 things worth adding. Plus what to skip, and what to bin.
 2. **One thing at a time.** Install it, use it for a few days. Not helping? Uninstall it. No guilt.
 3. **Check what Claude can already do.** Half the "must-have tools" out there do stuff Claude Code has built in. We point those out as we go.
 
@@ -34,11 +34,12 @@ Hey, be my setup advisor for a sec. Don't install or change anything yet.
 
 1. Have a quick look at my Claude Code setup: my CLAUDE.md files, ~/.claude/settings.json, the .claude folder in this project (skills, commands, agents, hooks), my MCP servers (run `claude mcp list`), and what this project is built with. If you spot API keys or passwords, don't show them, just tell me where they are.
 2. Tell me in a few bullets what you found, and your best guess at what I'm building.
-3. Ask me 4 quick multiple-choice questions, all in one go:
-   - what I'm building and who it's for (check your guess with me)
-   - how much code I can read
-   - which of these bug me most (I can pick up to 3, and add my own): I don't really get how Claude Code works / it ignores how I want things done / big builds turn into spaghetti / it says "done" when it isn't / I keep hitting my limit / it forgets everything between chats / my app looks AI-made / I'm scared it'll delete or leak something / I've got too many Claude windows going / I want it to use my other apps / I want to make content with it / something else
-   - what plan I'm on and how often I hit the limit
+3. Ask me quick questions using your AskUserQuestion tool, so I can click the answers instead of typing. Don't type the questions as text. First call, 3 questions where I can tick several:
+   - Daily pains: says "done" but isn't / hits my limit fast / forgets everything between chats / scared it'll delete or leak something
+   - Build pains: my app looks AI-made / ignores how I want things done / big builds turn into spaghetti / too many Claude windows going
+   - Goals: use my other apps / learn Claude Code properly / make content with it
+   Second call, pick one each: who the project's for (check your guess with me: just for fun / side project to launch / real users), how much code I read (don't / roughly / I write code), my plan (Pro / Max / API / not sure), how often I hit the limit (never / sometimes / all the time).
+   If I ticked 2+ pains, ask which one is worst. Put pains you saw evidence of first.
 4. Then read this list: https://raw.githubusercontent.com/yurakit/vibecoders-toolkit/main/README.md
    Only look at the sections that match my answers. Start with each section's "our pick", and check if Claude Code can already do it before suggesting anything.
 5. Give me: install now (max 3, exact link, plus one thing to try in the first 5 minutes), maybe later (and when), skip (one honest line why), and anything I should REMOVE because it costs more than it's worth.
