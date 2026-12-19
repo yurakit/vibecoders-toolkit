@@ -1,0 +1,12 @@
+{
+  "name": "vibecoders-toolkit",
+  "owner": { "name": "Ship It With AI" },
+  "metadata": { "description": "The Vibecoder's Toolkit by Ship It With AI" },
+  "plugins": [
+    {
+      "name": "toolkit-advisor",
+      "source": "./",
+      "description": "Tells you which hand-picked Claude Code repos your setup actually needs."
+    }
+  ]
+}

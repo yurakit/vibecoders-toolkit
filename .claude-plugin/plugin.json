@@ -1,0 +1,10 @@
+{
+  "name": "toolkit-advisor",
+  "description": "Looks at your Claude Code setup, asks 4 quick questions, and tells you which hand-picked repos from the Vibecoder's Toolkit are worth installing, what to skip, and what to remove.",
+  "version": "1.0.0",
+  "author": { "name": "Ship It With AI" },
+  "homepage": "https://github.com/yurakit/vibecoders-toolkit",
+  "repository": "https://github.com/yurakit/vibecoders-toolkit",
+  "license": "MIT",
+  "keywords": ["vibe-coding", "advisor", "setup", "toolkit"]
+}
